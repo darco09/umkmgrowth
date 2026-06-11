@@ -11,6 +11,7 @@ import {
   FileText,
   User,
   LogOut,
+  PanelLeftClose,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase";
@@ -25,7 +26,12 @@ const navItems = [
   { href: "/profile", label: "Profil", icon: User },
 ];
 
-export function Sidebar() {
+type SidebarProps = {
+  open?: boolean;
+  onClose?: () => void;
+};
+
+export function Sidebar({ open = true, onClose }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -37,15 +43,30 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="flex h-full w-64 flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center gap-2 border-b border-slate-200 px-6 py-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600">
+    <aside
+      className={cn(
+        "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-300",
+        open ? "translate-x-0" : "-translate-x-full"
+      )}
+    >
+      <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-5">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600">
           <TrendingUp className="h-5 w-5 text-white" />
         </div>
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-slate-900">UMKM Growth Hub</p>
           <p className="text-xs text-slate-500">Kelola bisnis Anda</p>
         </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Sembunyikan menu"
+          >
+            <PanelLeftClose className="h-5 w-5" />
+          </button>
+        )}
       </div>
 
       <nav className="flex-1 space-y-1 px-3 py-4">
